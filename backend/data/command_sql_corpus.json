@@ -1,0 +1,226 @@
+{
+  "sequences": [
+    {"mode": "CLI", "command": "git status -s"},
+    {"mode": "CLI", "command": "git add ."},
+    {"mode": "CLI", "command": "git commit -m 'fix authentication bug'"},
+    {"mode": "CLI", "command": "git commit --amend --no-edit"},
+    {"mode": "CLI", "command": "git push -u origin main"},
+    {"mode": "CLI", "command": "git pull --rebase origin main"},
+    {"mode": "CLI", "command": "git log --oneline --graph --all"},
+    {"mode": "CLI", "command": "git checkout -b feature/api-integration"},
+    {"mode": "CLI", "command": "git diff --staged"},
+    {"mode": "CLI", "command": "git reset --hard HEAD~1"},
+    {"mode": "CLI", "command": "git stash pop"},
+    {"mode": "CLI", "command": "docker build --no-cache -t devflow-app:latest ."},
+    {"mode": "CLI", "command": "docker run -d -p 8080:80 --name web-server nginx"},
+    {"mode": "CLI", "command": "docker ps -a"},
+    {"mode": "CLI", "command": "docker logs -f --tail 100 web-server"},
+    {"mode": "CLI", "command": "docker exec -it web-server /bin/bash"},
+    {"mode": "CLI", "command": "docker compose up -d --build"},
+    {"mode": "CLI", "command": "docker system prune -af"},
+    {"mode": "CLI", "command": "ls -la /var/log"},
+    {"mode": "CLI", "command": "grep -rnw 'ERROR' ./logs"},
+    {"mode": "CLI", "command": "chmod +x deploy.sh"},
+    {"mode": "CLI", "command": "kill -9 8080"},
+    {"mode": "SQL", "command": "SELECT * FROM users WHERE status = 'active' ORDER BY created_at DESC LIMIT 10"},
+    {"mode": "SQL", "command": "SELECT id, name, email FROM users WHERE role = 'admin'"},
+    {"mode": "SQL", "command": "SELECT u.name, COUNT(o.id) FROM users u LEFT JOIN orders o ON u.id = o.user_id GROUP BY u.name"},
+    {"mode": "SQL", "command": "SELECT department, AVG(salary) FROM employees GROUP BY department HAVING AVG(salary) > 50000"},
+    {"mode": "SQL", "command": "SELECT p.title, c.category_name FROM products p INNER JOIN categories c ON p.category_id = c.id"},
+    {"mode": "SQL", "command": "SELECT DISTINCT country FROM customers ORDER BY country ASC"},
+    {"mode": "SQL", "command": "SELECT user_id, SUM(amount) FROM payments WHERE status = 'paid' GROUP BY user_id ORDER BY SUM(amount) DESC"},
+    {"mode": "SQL", "command": "INSERT INTO users (name, email, role) VALUES ('Arsalan', 'arsalan@devflow.io', 'admin')"},
+    {"mode": "SQL", "command": "UPDATE users SET status = 'inactive' WHERE last_login < '2026-01-01'"},
+    {"mode": "SQL", "command": "DELETE FROM sessions WHERE expires_at < NOW()"},
+    {"mode": "SQL", "command": "CREATE INDEX idx_users_email ON users (email)"},
+    {"mode": "SQL", "command": "ALTER TABLE orders ADD COLUMN tracking_id VARCHAR(64)"}
+  ],
+  "token_docs": {
+    "-m": {
+      "category": "Git Flag",
+      "title": "Commit Message Flag (-m)",
+      "description": "Attaches an inline commit message directly in the terminal instead of opening Vim/Nano.",
+      "example": "git commit -m 'feat: add login endpoint'"
+    },
+    "--amend": {
+      "category": "Git Flag",
+      "title": "Amend Previous Commit (--amend)",
+      "description": "Modifies the most recent commit by adding staged changes or updating the commit message.",
+      "example": "git commit --amend --no-edit"
+    },
+    "--no-edit": {
+      "category": "Git Flag",
+      "title": "Keep Existing Commit Message (--no-edit)",
+      "description": "Amends a commit without launching an editor or changing its previous commit message.",
+      "example": "git commit --amend --no-edit"
+    },
+    "-u": {
+      "category": "Git Flag",
+      "title": "Set Upstream Tracking (-u)",
+      "description": "Links your local branch to the remote branch so future git push/pull commands need no arguments.",
+      "example": "git push -u origin main"
+    },
+    "--oneline": {
+      "category": "Git Flag",
+      "title": "Compact Commit Log (--oneline)",
+      "description": "Condenses each commit to a single line showing only the short commit hash and title.",
+      "example": "git log --oneline --graph"
+    },
+    "--graph": {
+      "category": "Git Flag",
+      "title": "ASCII Branch Graph (--graph)",
+      "description": "Draws a text-based commit graph on the left side of the log output to visualize merges.",
+      "example": "git log --oneline --graph --all"
+    },
+    "-b": {
+      "category": "Git Flag",
+      "title": "Create & Switch Branch (-b)",
+      "description": "Creates a new Git branch and immediately checks it out in a single command.",
+      "example": "git checkout -b feature/auth"
+    },
+    "--rebase": {
+      "category": "Git Flag",
+      "title": "Rebase on Pull (--rebase)",
+      "description": "Re-applies your local commits on top of fetched upstream commits, avoiding messy merge commits.",
+      "example": "git pull --rebase origin main"
+    },
+    "--hard": {
+      "category": "Git Flag",
+      "title": "Hard Reset Working Tree (--hard)",
+      "description": "Resets index and working directory to a target commit, discarding all uncommitted changes.",
+      "example": "git reset --hard HEAD~1"
+    },
+    "-d": {
+      "category": "Docker Flag",
+      "title": "Detached Mode (-d)",
+      "description": "Runs the container in the background and prints the container ID without blocking your terminal.",
+      "example": "docker run -d -p 8080:80 nginx"
+    },
+    "-p": {
+      "category": "Docker Flag",
+      "title": "Port Mapping (-p host:container)",
+      "description": "Publishes a container's internal port to a port on the host machine.",
+      "example": "docker run -d -p 8080:80 nginx"
+    },
+    "--no-cache": {
+      "category": "Docker Flag",
+      "title": "Disable Build Cache (--no-cache)",
+      "description": "Forces Docker to rebuild every Dockerfile layer from scratch instead of using cached layers.",
+      "example": "docker build --no-cache -t app:latest ."
+    },
+    "-it": {
+      "category": "Docker Flag",
+      "title": "Interactive TTY Shell (-it)",
+      "description": "Combines -i (interactive STDIN) and -t (pseudo-TTY) to open an interactive shell inside a container.",
+      "example": "docker exec -it web-server /bin/bash"
+    },
+    "-a": {
+      "category": "Docker / CLI Flag",
+      "title": "Show All Items (-a)",
+      "description": "Lists all containers (including stopped ones) or hidden dotfiles in a directory.",
+      "example": "docker ps -a"
+    },
+    "-f": {
+      "category": "Docker Flag",
+      "title": "Follow Log Output (-f)",
+      "description": "Streams real-time container logs continuously to your terminal (like tail -f).",
+      "example": "docker logs -f web-server"
+    },
+    "-rnw": {
+      "category": "Linux CLI Flag",
+      "title": "Recursive Whole-Word Line Search (-rnw)",
+      "description": "Searches recursively (-r), prints line numbers (-n), and matches whole words only (-w).",
+      "example": "grep -rnw 'ERROR' ./logs"
+    },
+    "-la": {
+      "category": "Linux CLI Flag",
+      "title": "Long Format + Hidden Files (-la)",
+      "description": "Displays detailed file permissions, sizes, timestamps, and hidden files starting with a dot.",
+      "example": "ls -la /var/log"
+    },
+    "SELECT": {
+      "category": "SQL Clause",
+      "title": "SELECT Projection",
+      "description": "Specifies the columns or aggregate expressions to retrieve from one or more tables.",
+      "example": "SELECT id, name FROM users"
+    },
+    "FROM": {
+      "category": "SQL Clause",
+      "title": "FROM Table Source",
+      "description": "Defines the primary table or subquery from which rows are queried.",
+      "example": "SELECT * FROM users"
+    },
+    "WHERE": {
+      "category": "SQL Clause",
+      "title": "WHERE Row Filter",
+      "description": "Filters rows before grouping based on boolean conditions (=, >, <, IN, LIKE).",
+      "example": "SELECT * FROM users WHERE status = 'active'"
+    },
+    "LEFT": {
+      "category": "SQL Join",
+      "title": "LEFT JOIN",
+      "description": "Returns all rows from the left table and matched rows from the right table (NULL if unmatched).",
+      "example": "SELECT * FROM users u LEFT JOIN orders o ON u.id = o.user_id"
+    },
+    "INNER": {
+      "category": "SQL Join",
+      "title": "INNER JOIN",
+      "description": "Returns only rows where matching keys exist in both joined tables.",
+      "example": "SELECT * FROM products p INNER JOIN categories c ON p.category_id = c.id"
+    },
+    "JOIN": {
+      "category": "SQL Clause",
+      "title": "JOIN Table Combine",
+      "description": "Combines rows from two or more tables based on a related foreign key column.",
+      "example": "JOIN orders o ON u.id = o.user_id"
+    },
+    "ON": {
+      "category": "SQL Clause",
+      "title": "ON Join Predicate",
+      "description": "Specifies the matching condition between columns when joining two tables.",
+      "example": "LEFT JOIN orders o ON u.id = o.user_id"
+    },
+    "GROUP": {
+      "category": "SQL Clause",
+      "title": "GROUP BY Aggregation",
+      "description": "Groups rows sharing identical column values so aggregate functions (COUNT, SUM, AVG) can run per group.",
+      "example": "SELECT department, AVG(salary) FROM employees GROUP BY department"
+    },
+    "HAVING": {
+      "category": "SQL Clause",
+      "title": "HAVING Group Filter",
+      "description": "Filters aggregated groups after GROUP BY (unlike WHERE, HAVING supports COUNT/SUM/AVG).",
+      "example": "GROUP BY department HAVING AVG(salary) > 50000"
+    },
+    "ORDER": {
+      "category": "SQL Clause",
+      "title": "ORDER BY Sorting",
+      "description": "Sorts the final query result set in ascending (ASC) or descending (DESC) order.",
+      "example": "SELECT * FROM users ORDER BY created_at DESC"
+    },
+    "DESC": {
+      "category": "SQL Modifier",
+      "title": "Descending Sort Order (DESC)",
+      "description": "Sorts values from highest to lowest or newest to oldest timestamps.",
+      "example": "ORDER BY created_at DESC LIMIT 10"
+    },
+    "LIMIT": {
+      "category": "SQL Clause",
+      "title": "LIMIT Row Count",
+      "description": "Restricts the maximum number of rows returned by the SQL query.",
+      "example": "SELECT * FROM users LIMIT 10"
+    },
+    "SET": {
+      "category": "SQL Clause",
+      "title": "SET Column Assignment",
+      "description": "Specifies the target columns and new values to modify in an UPDATE statement.",
+      "example": "UPDATE users SET status = 'inactive' WHERE id = 42"
+    },
+    "VALUES": {
+      "category": "SQL Clause",
+      "title": "VALUES Row Tuple",
+      "description": "Supplies the literal data values to insert into a new table record.",
+      "example": "INSERT INTO users (name, role) VALUES ('Arsalan', 'admin')"
+    }
+  }
+}
